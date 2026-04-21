@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Clean single-root SVG with transparent background -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88" role="img" aria-labelledby="titleDesc">
+  <title id="titleDesc">Trinity Dental Care</title>
+  <!-- circular mark -->
+  <g fill="none" stroke="none">
+    <circle cx="44" cy="44" r="40" fill="#CCA43D" />
+    <!-- tooth shape (white) -->
+    <path d="M38 26c6 0 9 4 9 10s-3 10-9 10-9-4-9-10 3-10 9-10z" fill="#ffffff"/>
+  </g>
+  <!-- wordmark -->
+  <text x="96" y="54" font-family="Inter, Arial, sans-serif" font-size="28" fill="#0f172a" font-weight="700">Trinity Dental</text>
+</svg>
