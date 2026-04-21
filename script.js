@@ -71,6 +71,41 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', requestCtaParallax);
     updateCtaParallax();
 
+    // About visual subtle parallax
+    const aboutShell = document.querySelector('#about .about-visual-shell');
+    if (aboutShell && !reducedMotion.matches) {
+        let aboutTicking = false;
+        let targetX = 0;
+        let targetY = 0;
+
+        const applyAboutParallax = () => {
+            aboutShell.style.transform = `perspective(900px) rotateX(${targetY * -0.18}deg) rotateY(${targetX * 0.18}deg)`;
+            aboutTicking = false;
+        };
+
+        aboutShell.addEventListener('mousemove', (event) => {
+            const rect = aboutShell.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width - 0.5;
+            const py = (event.clientY - rect.top) / rect.height - 0.5;
+            targetX = px * 14;
+            targetY = py * 14;
+
+            if (!aboutTicking) {
+                aboutTicking = true;
+                window.requestAnimationFrame(applyAboutParallax);
+            }
+        });
+
+        aboutShell.addEventListener('mouseleave', () => {
+            targetX = 0;
+            targetY = 0;
+            if (!aboutTicking) {
+                aboutTicking = true;
+                window.requestAnimationFrame(applyAboutParallax);
+            }
+        });
+    }
+
     // Mobile Menu Toggle
     let mobileBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
@@ -320,4 +355,36 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(updateDots, 120);
       }
     }
+
+    // Contact form -> compose email to clinic inbox
+    const contactForms = Array.from(document.querySelectorAll('.contact-form'));
+    contactForms.forEach((form) => {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const fullName = (form.querySelector('[name="name"]')?.value || '').trim();
+        const email = (form.querySelector('[name="email"]')?.value || '').trim();
+        const phone = (form.querySelector('[name="phone"]')?.value || '').trim();
+        const service = (form.querySelector('[name="service"]')?.value || '').trim();
+        const message = (form.querySelector('[name="message"]')?.value || '').trim();
+
+        const subject = `Appointment Request - ${fullName || 'Website Visitor'}`;
+        const bodyLines = [
+          'New appointment request from website:',
+          '',
+          `Full Name: ${fullName || '-'}`,
+          `Email Address: ${email || '-'}`,
+          `Phone Number: ${phone || '-'}`,
+          `Service Required: ${service || '-'}`,
+          '',
+          'Message/Concerns:',
+          message || '-'
+        ];
+        const body = bodyLines.join('\n');
+
+        const mailtoUrl =
+          `mailto:care@trinitydental.co.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailtoUrl;
+      });
+    });
 });
