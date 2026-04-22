@@ -1,21 +1,4 @@
-.nav-active {
-  color: var(--brand-dark) !important;
-  position: relative;
-}
-
-.nav-active::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--brand);
-}
-
-body {
+﻿body {
   background: #edf0f4;
 }
 
@@ -116,22 +99,14 @@ body {
 
 .contact-page .section-title {
   margin: 0 0 6px;
-  font-size: 2.1rem;
 }
 
 .contact-page .section-title::after {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 4px;
-  border-radius: 999px;
-  margin-top: 8px;
-  background: linear-gradient(90deg, #c9a329, #dbe4cf);
+  display: none;
 }
 
 .contact-page .contact-card h3 {
   margin: 0 0 8px;
-  font-size: 1.95rem;
 }
 
 .contact-page .contact-card > p {
@@ -233,7 +208,6 @@ body {
 
 .contact-intro-copy .section-title {
   margin: 8px 0 8px;
-  font-size: 1.7rem;
 }
 
 .contact-intro-copy p {
@@ -323,6 +297,17 @@ body {
   margin-bottom: 10px;
 }
 
+/* Uniform heading system for contact page sections */
+.contact-intro-copy .section-title,
+.contact-page .section-title,
+.contact-page .contact-card h3,
+.contact-map-card .section-title {
+  font-size: clamp(1.7rem, 2.8vw, 1.95rem);
+  color: #1f2b3d;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
 .contact-map-card iframe {
   width: 100%;
   height: 420px;
@@ -362,12 +347,11 @@ body {
     padding: 20px;
   }
 
-  .contact-page .section-title {
-    font-size: 1.9rem;
-  }
-
-  .contact-page .contact-card h3 {
-    font-size: 1.75rem;
+  .contact-intro-copy .section-title,
+  .contact-page .section-title,
+  .contact-page .contact-card h3,
+  .contact-map-card .section-title {
+    font-size: clamp(1.55rem, 4.2vw, 1.75rem);
   }
 }
 
@@ -412,12 +396,11 @@ body {
     height: 210px;
   }
 
-  .contact-page .section-title {
-    font-size: 1.7rem;
-  }
-
-  .contact-page .contact-card h3 {
-    font-size: 1.5rem;
+  .contact-intro-copy .section-title,
+  .contact-page .section-title,
+  .contact-page .contact-card h3,
+  .contact-map-card .section-title {
+    font-size: clamp(1.45rem, 5.4vw, 1.62rem);
   }
 
   .contact-page .contact-row strong {
@@ -454,3 +437,4 @@ body {
     height: 260px;
   }
 }
+

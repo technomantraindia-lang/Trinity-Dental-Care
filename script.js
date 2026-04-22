@@ -118,6 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         mobileBtn.dataset.menuBound = 'true';
         const isMobileView = () => window.matchMedia('(max-width: 768px)').matches;
+        const navDropdowns = Array.from(navLinks.querySelectorAll('.nav-dropdown'));
+        const closeMobileSubmenus = () => {
+            navDropdowns.forEach((dropdown) => dropdown.classList.remove('open'));
+        };
         let isMenuOpen = false;
 
         const setMenuOpen = (isOpen) => {
@@ -126,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.classList.toggle('open', shouldOpen);
             navLinks.hidden = isMobileView() ? !shouldOpen : false;
             mobileBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            if (!shouldOpen) closeMobileSubmenus();
         };
 
         // initialize aria-expanded
@@ -145,9 +150,28 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // close on any nav link click (best UX for one-page sections)
+        // Toggle services submenu on mobile
+        navDropdowns.forEach((dropdown) => {
+            const toggle = dropdown.querySelector('.nav-dropdown-toggle');
+            if (!toggle) return;
+
+            toggle.addEventListener('click', (event) => {
+                if (!isMobileView()) return;
+                event.preventDefault();
+                event.stopPropagation();
+
+                const willOpen = !dropdown.classList.contains('open');
+                closeMobileSubmenus();
+                if (willOpen) dropdown.classList.add('open');
+            });
+        });
+
+        // close on nav link click (except mobile dropdown toggle)
         navLinks.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => setMenuOpen(false));
+            link.addEventListener('click', () => {
+                if (isMobileView() && link.classList.contains('nav-dropdown-toggle')) return;
+                setMenuOpen(false);
+            });
         });
 
         // close when clicking outside menu/button
@@ -172,8 +196,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.innerWidth > 768) {
                 setMenuOpen(false);
                 navLinks.hidden = false;
+                closeMobileSubmenus();
             } else if (!navLinks.classList.contains('open')) {
                 navLinks.hidden = true;
+                closeMobileSubmenus();
             }
         });
     }

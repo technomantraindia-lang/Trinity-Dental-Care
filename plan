@@ -50,3 +50,12 @@ Fine-tune the HTML to support the new interactive features.
 - Check responsiveness on 1024px, 768px, and 520px (broken out in CSS).
 - Ensure the custom cursor works across all browsers and doesn't interfere with accessibility.
 - Test all slide-out/hover states for the 'Service Strips'.
+
+now for this "About Pediatric Dentistry "service inner page add this "Pediatric dentistry focuses on dental care for children.
+It helps monitor the growth and development of young teeth.
+Early check-ups prevent cavities and dental problems.
+Child-friendly care ensures a comfortable and positive experience.
+Preventive treatments protect teeth during important growth stages.
+Good habits are encouraged for lifelong oral health.
+Regular visits help children become confident with dental care.
+Healthy early care leads to strong and happy smiles. " description insted of this "Our pediatric dentistry approach helps children build healthy oral habits while receiving gentle clinical care. We prioritize communication, prevention, and age-appropriate treatment planning. " make that text align justify

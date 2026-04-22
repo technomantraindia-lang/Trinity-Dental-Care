@@ -3,23 +3,6 @@
    Extends base style.css design tokens
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-/* Active nav indicator */
-.nav-active {
-  color: var(--brand-dark) !important;
-  position: relative;
-}
-.nav-active::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--brand);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    1. ABOUT HERO
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -925,10 +908,17 @@
   .about-who {
     padding: 52px 0;
   }
-  .who-img-main {
+  .about-who-collage > img.who-img-main {
+    display: block !important;
+    width: 100%;
     height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.08);
   }
-  .who-img-accent {
+  .about-who-collage > img.who-img-accent {
+    display: none !important;
     position: relative;
     right: auto;
     bottom: auto;
@@ -1040,9 +1030,13 @@
   .about-who {
     padding: 36px 0;
   }
-  .who-img-main {
+  .about-who-collage > img.who-img-main {
+    display: block !important;
+    width: 100%;
     height: 200px;
+    object-fit: cover;
   }
+  .about-who-collage > img.who-img-accent { display: none !important; }
 
   .about-philosophy {
     padding: 36px 0;
@@ -1085,4 +1079,5 @@
     border-radius: 18px;
   }
 }
+
 
