@@ -189,9 +189,22 @@
 
 .service-treatment-intro h2 {
   margin: 0;
-  max-width: 15ch;
+  max-width: none;
   font-size: clamp(1.8rem, 3.4vw, 3rem);
   line-height: 1.05;
+}
+
+.service-treatment-title-prefix,
+.service-treatment-title-main {
+  display: block;
+}
+
+.service-treatment-title-prefix {
+  color: inherit;
+}
+
+.service-treatment-title-main {
+  color: inherit;
 }
 
 .service-treatment-intro p {
@@ -413,9 +426,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .service-overview-card:hover,
-  .service-inner-card:hover,
   .service-process:hover {
     transform: translateY(-8px) scale(1.01);
+    border-color: rgba(212, 175, 55, 0.35);
+    box-shadow: 0 24px 56px rgba(2, 6, 23, 0.11);
+  }
+
+  .service-inner-card:hover {
+    transform: translateX(-10px);
     border-color: rgba(212, 175, 55, 0.35);
     box-shadow: 0 24px 56px rgba(2, 6, 23, 0.11);
   }
